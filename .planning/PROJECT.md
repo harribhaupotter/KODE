@@ -18,7 +18,7 @@ The harness, not the model, enforces the rules: clarify before editing, never wr
 
 **Talk (Phase 1)**
 - [ ] User can hold a streaming chat with kode in a plain terminal
-- [ ] kode uses Gemini first and falls back to Groq when rate-limited
+- [ ] kode uses Gemini first, then Groq, then Cerebras, and works with any one or more of those keys
 - [ ] kode asks its clarifying questions before it is allowed to produce a plan
 - [ ] User can see session cost with `/cost`
 
@@ -77,7 +77,7 @@ Excluded by design:
 
 The side-panel display in that session belongs to the later TUI; v1 shows the same information as plain text.
 
-**Clarify gate.** A session starts read-only. The model declares the files it will touch and any open questions. One file and no questions unlocks edits; otherwise the user answers first. Touching an undeclared file locks edits again. `/fast` skips the questions only. It never skips locks, secret protection, required checks or command approval. Known limit: open questions are self-reported by the model, so a wrongly confident one-file edit can still pass the gate; the diff approval is the backstop.
+**Clarify gate.** A session starts read-only. The model declares the files it will touch and any open questions. One file and no questions unlocks edits; otherwise the user answers first. Touching an undeclared file locks edits again. `/fast` skips the questions. It also skips the declared-file list for that one task. It never skips locks, secret protection, diff approval, required checks or command approval. Known limit: open questions are self-reported by the model, so a wrongly confident one-file edit can still pass the gate; the diff approval is the backstop.
 
 **Two classes of protected file.**
 - *Locked*: readable, not writable. File-tool check in Rust, plus read-only mounts, plus the worktree diff check for new files and glob patterns.
@@ -93,7 +93,7 @@ The side-panel display in that session belongs to the later TUI; v1 shows the sa
 ## Constraints
 
 - **Tech stack**: Rust — chosen to learn it, but shipping a good tool takes priority over the learning goal
-- **Models**: Gemini, then Groq, using the user's own API keys
+- **Models**: Gemini, then Groq, then Cerebras, using the user's own API keys
 - **Determinism**: Guardrails live in Rust code, never in prompts alone
 - **Compatibility**: Must work without Docker, since a public v1 depends on fast first-time setup
 - **Generality**: Checks are commands configured per repo, so kode works with any language (assumed; ruff and mypy are only the example)
@@ -109,6 +109,10 @@ The side-panel display in that session belongs to the later TUI; v1 shows the sa
 | Declared-scope clarify gate with `/fast` override | Enforceable in code without a classifier model | — Pending |
 | Locks use both read-only mounts and a worktree diff check | Mounts fail at once; the diff catches new files and globs | — Pending |
 | Secret files are omitted or masked, not mounted read-only | Read-only files can still leak through command output | — Pending |
+| Cerebras is the last fallback | Keeps kode working when Gemini and Groq cannot serve a request | — Pending |
+| Context is budgeted per provider | Groq's free limit is smaller than the 24k budget | — Pending |
+| Multi-file tasks with no questions show the file list and confirm once | The gate needed a rule for this case | — Pending |
+| Checks without Docker need `[y/N]` each time | They run code the model may have just written | — Pending |
 | Sandbox optional, Docker container auto-detected by default | Fast first run for public users | — Pending |
 | Unsandboxed commands are approved one at a time, always | Keeps meaningful protection without Docker | — Pending |
 | v1 is phases 1-4 in a plain terminal | All four principles work without the TUI | — Pending |
@@ -131,4 +135,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-12-22 after initialization*
+*Last updated: 2026-12-22 after requirements definition*
