@@ -19,7 +19,7 @@ proposes edits, runs commands and tests, and works through the *kode* with you.
 
 - **Language:** Rust (first time; coming from Python)
 - **UI:** plain terminal first, then a [Ratatui](https://ratatui.rs) TUI
-- **Models:** Google Gemini, with Groq as a fallback when rate-limited
+- **Models:** Google Gemini, with Groq and then Cerebras as fallbacks; any one key is enough
 - **Built with:** Claude Code + [GSD Core](https://github.com/open-gsd/gsd-core)
   (discuss → plan → execute → verify, one phase at a time)
 
@@ -38,7 +38,7 @@ proposes edits, runs commands and tests, and works through the *kode* with you.
 ## Setup
 
 ```bash
-cp .env.example .env   # add your GEMINI_API_KEY and GROQ_API_KEY
+cp .env.example .env   # add any of GEMINI_API_KEY, GROQ_API_KEY, CEREBRAS_API_KEY
 cargo run
 ```
 
