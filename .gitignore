@@ -1,0 +1,9 @@
+/target
+
+# secrets: API keys live here, never commit
+.env
+.env.*
+!.env.example
+
+# personal Claude Code settings
+.claude/settings.local.json
