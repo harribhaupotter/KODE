@@ -31,23 +31,24 @@ The harness, not the model, enforces the rules: clarify before editing, never wr
 **Touch (Phase 3)**
 - [ ] kode starts read-only; edits unlock through the declared-scope clarify gate
 - [ ] User can bypass the clarifying questions with an explicit `/fast` prefix
-- [ ] File edits are shown as diffs that the user approves
+- [ ] File edits happen in a separate git worktree and are shown as diffs that the user approves before they reach the real repo
 - [ ] Locked files (such as `migrations/**`) are checked in Rust before any write, and the block is shown to the user
 
 **Run (Phase 4)**
 - [ ] kode runs commands in an auto-detected Docker container, with network off by default
 - [ ] Without a container, every command needs its own `[y/N]` approval
-- [ ] Commands work on a separate git worktree; locked-file changes are refused by a diff check before reaching the real repo
+- [ ] Commands run in the same worktree, and their changes pass the same lock, declared-file and diff checks as edits
 - [ ] Locked paths are mounted read-only in the container; secret files are omitted or masked
 - [ ] Required `after_edit` checks are run by the harness after every edit
 - [ ] A loop breaker stops when the same error occurs twice in a row, and reports the error and what was tried
 
-**Public release**
+**Release (Phase 5)**
 - [ ] A stranger can install kode from the README and see it work on the first try
 
 ### Out of Scope
 
 Deferred until after v1:
+- Windows support — command running and file masking work differently there
 - Ratatui interface and context side panel — v1 proves the four principles in a plain terminal first
 - microVM isolation and host-side egress proxy — much larger build and fewer people could run it; to be added behind the same sandbox interface
 - Saved sessions, sub-agents, self-editing (the "berserk" work) — not needed for the core value
@@ -115,7 +116,7 @@ The side-panel display in that session belongs to the later TUI; v1 shows the sa
 | Checks without Docker need `[y/N]` each time | They run code the model may have just written | — Pending |
 | Sandbox optional, Docker container auto-detected by default | Fast first run for public users | — Pending |
 | Unsandboxed commands are approved one at a time, always | Keeps meaningful protection without Docker | — Pending |
-| v1 is phases 1-4 in a plain terminal | All four principles work without the TUI | — Pending |
+| v1 is phases 1-4 in a plain terminal, then a Release phase | All four principles work without the TUI; installation can only be tested once Run is finished | — Pending |
 
 ## Evolution
 
@@ -135,4 +136,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-12-22 after requirements definition*
+*Last updated: 2026-12-22 after roadmap approval*

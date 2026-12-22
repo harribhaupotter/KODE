@@ -99,16 +99,60 @@
 
 ## Traceability
 
-Filled in during roadmap creation.
+Each requirement is mapped to the phase where it becomes fully true. ROADMAP.md lists the ones that start in an earlier phase.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
+| SETUP-01 | Phase 1 | Pending |
+| SETUP-02 | Phase 1 | Pending |
+| SETUP-03 | Phase 4 | Pending |
+| SETUP-04 | Phase 5 | Pending |
+| SETUP-05 | Phase 5 | Pending |
+| CHAT-01 | Phase 1 | Pending |
+| CHAT-02 | Phase 1 | Pending |
+| CHAT-03 | Phase 1 | Pending |
+| CHAT-04 | Phase 1 | Pending |
+| CHAT-05 | Phase 1 | Pending |
+| PROV-01 | Phase 1 | Pending |
+| PROV-02 | Phase 1 | Pending |
+| PROV-03 | Phase 2 | Pending |
+| PROV-04 | Phase 1 | Pending |
+| PROV-05 | Phase 1 | Pending |
+| CLAR-01 | Phase 1 | Pending |
+| CLAR-02 | Phase 3 | Pending |
+| CLAR-03 | Phase 3 | Pending |
+| CLAR-04 | Phase 3 | Pending |
+| CLAR-05 | Phase 4 | Pending |
+| CTX-01 | Phase 2 | Pending |
+| CTX-02 | Phase 2 | Pending |
+| CTX-03 | Phase 2 | Pending |
+| CTX-04 | Phase 3 | Pending |
+| CTX-05 | Phase 2 | Pending |
+| PROT-01 | Phase 2 | Pending |
+| PROT-02 | Phase 4 | Pending |
+| PROT-03 | Phase 3 | Pending |
+| PROT-04 | Phase 4 | Pending |
+| EDIT-01 | Phase 3 | Pending |
+| EDIT-02 | Phase 3 | Pending |
+| EDIT-03 | Phase 3 | Pending |
+| EDIT-04 | Phase 3 | Pending |
+| RUN-01 | Phase 4 | Pending |
+| RUN-02 | Phase 4 | Pending |
+| RUN-03 | Phase 4 | Pending |
+| RUN-04 | Phase 4 | Pending |
+| RUN-05 | Phase 4 | Pending |
+| RUN-06 | Phase 4 | Pending |
+| CHECK-01 | Phase 4 | Pending |
+| CHECK-02 | Phase 4 | Pending |
+| CHECK-03 | Phase 4 | Pending |
+| CHECK-04 | Phase 4 | Pending |
+| CHECK-05 | Phase 2 | Pending |
 
 **Coverage:**
 - v1 requirements: 44 total
-- Mapped to phases: 0
-- Unmapped: 44 ⚠️
+- Mapped to phases: 44
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-12-22*
-*Last updated: 2026-12-22 after initial definition*
+*Last updated: 2026-12-22 after roadmap creation*

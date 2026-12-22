@@ -30,10 +30,12 @@ proposes edits, runs commands and tests, and works through the *kode* with you.
 3. **Touch:** file edits shown as diffs that you approve, with locked files checked before any write
 4. **Run:** sandboxed commands, required checks after every edit, and a loop breaker
 
-**v1 is released here.** After that:
+5. **Release:** v1, installable on Linux and macOS
 
-5. **Face:** a full Ratatui interface
-6. **Berserk:** saved sessions, sub-agents, self-editing
+After v1:
+
+6. **Face:** a full Ratatui interface
+7. **Berserk:** saved sessions, sub-agents, self-editing
 
 ## Setup
 
